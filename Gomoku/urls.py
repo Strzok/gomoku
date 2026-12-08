@@ -13,11 +13,19 @@ Including another URLconf
     1. Import the include() function: from django.conf.urls import url, include
     2. Add a URL to urlpatterns:  url(r'^blog/', include('blog.urls'))
 """
-from django.conf.urls import url
+
+from django.urls import path
 from django.contrib import admin
 from django.conf.urls import include
 
 urlpatterns = [
-    url(r'^admin/', admin.site.urls),
-    url(r'^', include('game.urls')),
+    path('admin/', admin.site.urls),
+    path('', include('game.urls')),
+    path('game/', include('game.urls')) #próba
  ]
+ 
+"""from django.urls import path, include
+
+urlpatterns = [
+    path('game/', include('game.urls')),  # All game URLs will now start with /game/
+]""" 
